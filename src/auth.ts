@@ -108,6 +108,7 @@ const providers = [
 ];
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
+  trustHost: true,
   adapter: createBlipfistAdapter(),
   session: { strategy: "jwt" },
   pages: {
