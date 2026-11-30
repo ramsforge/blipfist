@@ -1,8 +1,6 @@
 <div align="center">
 
-<img src="public/brand/blipfist-banner.jpg" alt="Blipfist — Track, Rank, Review" width="760" />
-
-<br />
+<img src="public/brand/blipfist-icon.jpg" alt="Blipfist Logo" width="140" />
 
 # BLIPFIST
 

@@ -5,13 +5,8 @@ export function Footer() {
     <footer className="border-t border-border bg-surface-dark mt-16">
       <div className="max-w-7xl mx-auto px-4 py-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-text-tertiary">
         <div className="flex items-center gap-3">
-          <Link href="/" className="flex items-center gap-2 font-pixel text-primary text-xs">
-            <img
-              src="/brand/blipfist-icon.jpg"
-              alt=""
-              className="w-5 h-5 rounded-xs border border-border object-cover"
-            />
-            <span>BLIPFIST</span>
+          <Link href="/" className="font-pixel text-primary text-xs">
+            BLIPFIST
           </Link>
           <span className="font-pixel text-[10px] px-1.5 py-0.5 rounded-xs bg-surface border border-border text-text-tertiary">
             v1.0.3
