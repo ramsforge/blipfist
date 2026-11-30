@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg-771336993" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="55%" stop-color="#11171d"/>
+      <stop offset="100%" stop-color="#38a169" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="glow-771336993" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#38a169" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan-771336993" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-771336993)"/>
+  <rect width="1280" height="720" fill="url(#glow-771336993)"/>
+  
+      <polygon points="720,0 1280,0 1280,720 420,720" fill="#38a169" opacity="0.12"/>
+      <polygon points="880,0 1120,0 740,720 500,720" fill="#4ff5e2" opacity="0.22"/>
+      <polygon points="1160,0 1240,0 880,720 800,720" fill="#38a169" opacity="0.32"/>
+      <circle cx="980" cy="360" r="130" fill="none" stroke="#ffffff" stroke-width="2" opacity="0.15"/>
+    
+  <rect width="1280" height="720" fill="url(#scan-771336993)"/>
+  <rect x="36" y="36" width="1208" height="648" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+  <rect x="72" y="72" width="210" height="36" rx="4" fill="#080c10" fill-opacity="0.82" stroke="#38a169" stroke-opacity="0.6"/>
+  <text x="88" y="96" fill="#00d2be" font-family="monospace" font-weight="700" font-size="18" letter-spacing="2">SHOOTER · 2007</text>
+  <text x="72" y="470" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="56" letter-spacing="1"><tspan x="72" dy="0">HALO 3</tspan></text>
+  <rect x="72" y="616" width="84" height="6" rx="3" fill="#38a169"/>
+  <rect x="166" y="616" width="32" height="6" rx="3" fill="#00d2be"/>
+</svg>

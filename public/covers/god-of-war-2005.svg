@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg-1732653412" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="55%" stop-color="#11171d"/>
+      <stop offset="100%" stop-color="#c53030" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="glow-1732653412" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#c53030" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan-1732653412" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-1732653412)"/>
+  <rect width="1280" height="720" fill="url(#glow-1732653412)"/>
+  
+      <circle cx="950" cy="340" r="220" fill="none" stroke="#c53030" stroke-width="3" opacity="0.28"/>
+      <circle cx="950" cy="340" r="160" fill="#9f7aea" opacity="0.18"/>
+      <ellipse cx="950" cy="340" rx="280" ry="70" transform="rotate(-18 950 340)" fill="none" stroke="#c53030" stroke-width="4" opacity="0.38"/>
+      <circle cx="1090" cy="210" r="24" fill="#c53030" opacity="0.5"/>
+    
+  <rect width="1280" height="720" fill="url(#scan-1732653412)"/>
+  <rect x="36" y="36" width="1208" height="648" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+  <rect x="72" y="72" width="210" height="36" rx="4" fill="#080c10" fill-opacity="0.82" stroke="#c53030" stroke-opacity="0.6"/>
+  <text x="88" y="96" fill="#00d2be" font-family="monospace" font-weight="700" font-size="18" letter-spacing="2">ACTION · 2005</text>
+  <text x="72" y="470" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="56" letter-spacing="1"><tspan x="72" dy="0">GOD OF WAR</tspan></text>
+  <rect x="72" y="616" width="84" height="6" rx="3" fill="#c53030"/>
+  <rect x="166" y="616" width="32" height="6" rx="3" fill="#00d2be"/>
+</svg>

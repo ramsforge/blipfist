@@ -1,0 +1,401 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  handle        String    @unique
+  email         String    @unique
+  emailVerified DateTime?
+  passwordHash  String?
+  image         String?
+  bio           String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  accounts           Account[]
+  sessions           Session[]
+  libraryEntries     LibraryEntry[]
+  reviews            Review[]
+  reviewLikes        ReviewLike[]
+  reviewComments     ReviewComment[]
+  reviewCommentLikes ReviewCommentLike[]
+  gameLists          GameList[]
+  gameListLikes      GameListLike[]
+  gameListComments   GameListComment[]
+  debateVotes        DebateVote[]
+  debateComments     DebateComment[]
+  gameRequests       GameRequest[]
+  gameEditRequests   GameEditRequest[]
+  followers          Follow[]            @relation("FollowTarget")
+  following          Follow[]            @relation("FollowSource")
+}
+
+model Account {
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([provider, providerAccountId])
+}
+
+model Session {
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String
+  expires    DateTime
+
+  @@id([identifier, token])
+}
+
+model PasswordResetToken {
+  id        String   @id @default(cuid())
+  email     String
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Follow {
+  followerId  String
+  followingId String
+  createdAt   DateTime @default(now())
+
+  follower  User @relation("FollowSource", fields: [followerId], references: [id], onDelete: Cascade)
+  following User @relation("FollowTarget", fields: [followingId], references: [id], onDelete: Cascade)
+
+  @@id([followerId, followingId])
+}
+
+model Game {
+  id             String    @id @default(cuid())
+  slug           String    @unique
+  title          String
+  description    String
+  coverUrl       String
+  accentColor    String    @default("#00d2be")
+  releaseDate    DateTime?
+  releaseYear    Int?
+  developer      String?
+  publisher      String?
+  officialUrl    String?
+  status         String    @default("Released")
+  esrbRating     String?
+  genres         String[]
+  platforms      String[]
+  tags           String[]
+  screenshots    String[]
+  trailers       Json?
+  externalSource String?
+  externalId     String?
+  viewCount      Int       @default(0)
+  isTrending     Boolean   @default(false)
+  isSpotlight    Boolean   @default(false)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  storeListings    StoreListing[]
+  libraryEntries   LibraryEntry[]
+  reviews          Review[]
+  listItems        GameListItem[]
+  tierSeries       TierListSeriesGame[]
+  debateGames      DebateGame[]
+  debateVotes      DebateVote[]
+  gameEditRequests GameEditRequest[]
+
+  @@index([title])
+  @@index([releaseYear])
+  @@index([isTrending])
+}
+
+model StoreListing {
+  id           String   @id @default(cuid())
+  gameId       String
+  storeName    String
+  region       String   @default("US")
+  currency     String   @default("USD")
+  regularPrice Float
+  salePrice    Float
+  discountPct  Int      @default(0)
+  dealUrl      String
+  fetchedAt    DateTime @default(now())
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, storeName, region])
+  @@index([gameId, region])
+}
+
+model LibraryEntry {
+  id               String   @id @default(cuid())
+  userId           String
+  gameId           String
+  status           String   @default("Plan to Play")
+  platform         String   @default("Not set")
+  ownership        String   @default("Not set")
+  tier             String?
+  storyScore       Int?
+  gameplayScore    Int?
+  graphicsScore    Int?
+  soundScore       Int?
+  performanceScore Int?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, gameId])
+  @@index([gameId])
+  @@index([userId])
+}
+
+model Review {
+  id               String   @id @default(cuid())
+  userId           String
+  gameId           String
+  tier             String
+  status           String   @default("Completed")
+  platform         String   @default("PC")
+  storyScore       Int?
+  gameplayScore    Int?
+  graphicsScore    Int?
+  soundScore       Int?
+  performanceScore Int?
+  body             String
+  hasSpoilers      Boolean  @default(false)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  user     User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game     Game            @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  likes    ReviewLike[]
+  comments ReviewComment[]
+
+  @@index([gameId])
+  @@index([userId])
+  @@index([createdAt])
+}
+
+model ReviewLike {
+  userId    String
+  reviewId  String
+  createdAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  review Review @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+
+  @@id([userId, reviewId])
+}
+
+model ReviewComment {
+  id        String   @id @default(cuid())
+  reviewId  String
+  userId    String
+  parentId  String?
+  body      String
+  createdAt DateTime @default(now())
+
+  review  Review              @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+  user    User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent  ReviewComment?      @relation("ReviewCommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies ReviewComment[]     @relation("ReviewCommentThread")
+  likes   ReviewCommentLike[]
+
+  @@index([reviewId])
+}
+
+model ReviewCommentLike {
+  userId    String
+  commentId String
+  createdAt DateTime @default(now())
+
+  user    User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  comment ReviewComment @relation(fields: [commentId], references: [id], onDelete: Cascade)
+
+  @@id([userId, commentId])
+}
+
+model GameList {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  userId      String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items    GameListItem[]
+  likes    GameListLike[]
+  comments GameListComment[]
+
+  @@index([userId])
+}
+
+model GameListItem {
+  id     String  @id @default(cuid())
+  listId String
+  gameId String
+  rank   Int
+  note   String?
+
+  list GameList @relation(fields: [listId], references: [id], onDelete: Cascade)
+  game Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([listId, gameId])
+  @@index([listId])
+}
+
+model GameListLike {
+  userId    String
+  listId    String
+  createdAt DateTime @default(now())
+
+  user User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  list GameList @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@id([userId, listId])
+}
+
+model GameListComment {
+  id        String   @id @default(cuid())
+  listId    String
+  userId    String
+  parentId  String?
+  body      String
+  createdAt DateTime @default(now())
+
+  list    GameList          @relation(fields: [listId], references: [id], onDelete: Cascade)
+  user    User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  parent  GameListComment?  @relation("ListCommentThread", fields: [parentId], references: [id], onDelete: Cascade)
+  replies GameListComment[] @relation("ListCommentThread")
+
+  @@index([listId])
+}
+
+model TierListSeries {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  description String?
+  createdAt   DateTime @default(now())
+
+  games TierListSeriesGame[]
+}
+
+model TierListSeriesGame {
+  seriesId String
+  gameId   String
+  order    Int    @default(0)
+
+  series TierListSeries @relation(fields: [seriesId], references: [id], onDelete: Cascade)
+  game   Game           @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@id([seriesId, gameId])
+}
+
+model Debate {
+  id        String   @id @default(cuid())
+  slug      String   @unique
+  title     String
+  subtitle  String?
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  games    DebateGame[]
+  votes    DebateVote[]
+  comments DebateComment[]
+}
+
+model DebateGame {
+  id             String @id @default(cuid())
+  debateId       String
+  gameId         String
+  authorTakeTier String
+  order          Int    @default(0)
+
+  debate Debate @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@unique([debateId, gameId])
+}
+
+model DebateVote {
+  id        String   @id @default(cuid())
+  debateId  String
+  gameId    String
+  userId    String
+  tier      String
+  createdAt DateTime @default(now())
+
+  debate Debate @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  game   Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([debateId, gameId, userId])
+  @@index([debateId])
+}
+
+model DebateComment {
+  id        String   @id @default(cuid())
+  debateId  String
+  userId    String
+  body      String
+  createdAt DateTime @default(now())
+
+  debate Debate @relation(fields: [debateId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([debateId])
+}
+
+model GameRequest {
+  id        String   @id @default(cuid())
+  title     String
+  platform  String?
+  notes     String?
+  userId    String?
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}
+
+model GameEditRequest {
+  id        String   @id @default(cuid())
+  gameId    String
+  userId    String?
+  notes     String
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+
+  game Game  @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+}

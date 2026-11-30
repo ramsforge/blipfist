@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="bg-196829025" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#050608"/>
+      <stop offset="55%" stop-color="#11171d"/>
+      <stop offset="100%" stop-color="#ecc94b" stop-opacity="0.45"/>
+    </linearGradient>
+    <radialGradient id="glow-196829025" cx="78%" cy="32%" r="55%">
+      <stop offset="0%" stop-color="#ecc94b" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#050608" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="scan-196829025" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="#000000" fill-opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-196829025)"/>
+  <rect width="1280" height="720" fill="url(#glow-196829025)"/>
+  
+      <circle cx="960" cy="270" r="145" fill="#ecc94b" opacity="0.22"/>
+      <circle cx="960" cy="270" r="105" fill="#4ff5e2" opacity="0.24"/>
+      <polygon points="0,720 260,390 520,720" fill="#ecc94b" opacity="0.16"/>
+      <polygon points="340,720 690,310 1050,720" fill="#4ff5e2" opacity="0.18"/>
+      <polygon points="780,720 1080,380 1280,580 1280,720" fill="#ecc94b" opacity="0.22"/>
+    
+  <rect width="1280" height="720" fill="url(#scan-196829025)"/>
+  <rect x="36" y="36" width="1208" height="648" rx="14" fill="none" stroke="#ffffff" stroke-opacity="0.09" stroke-width="2"/>
+  <rect x="72" y="72" width="210" height="36" rx="4" fill="#080c10" fill-opacity="0.82" stroke="#ecc94b" stroke-opacity="0.6"/>
+  <text x="88" y="96" fill="#00d2be" font-family="monospace" font-weight="700" font-size="18" letter-spacing="2">ACTION · 2026</text>
+  <text x="72" y="470" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="56" letter-spacing="1"><tspan x="72" dy="0">MARVEL&apos;S WOLVERINE</tspan></text>
+  <rect x="72" y="616" width="84" height="6" rx="3" fill="#ecc94b"/>
+  <rect x="166" y="616" width="32" height="6" rx="3" fill="#00d2be"/>
+</svg>
