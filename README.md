@@ -1,5 +1,9 @@
 <div align="center">
 
+<img src="public/brand/blipfist-banner.jpg" alt="Blipfist — Track, Rank, Review" width="760" />
+
+<br />
+
 # BLIPFIST
 
 **Track, Rate & Review Video Games — S to F.**

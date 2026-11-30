@@ -73,9 +73,14 @@ export function Navbar() {
           <Link
             href="/"
             onClick={() => playClick()}
-            className="font-pixel text-primary hover:text-primary-light transition-colors text-sm tracking-wider"
+            className="flex items-center gap-2 font-pixel text-primary hover:text-primary-light transition-colors text-sm tracking-wider"
           >
-            BLIPFIST
+            <img
+              src="/brand/blipfist-icon.jpg"
+              alt=""
+              className="w-7 h-7 rounded-xs border border-border object-cover"
+            />
+            <span>BLIPFIST</span>
           </Link>
         </div>
 
