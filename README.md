@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/brand/blipfast-wordmark.png" alt="BLIPFAST" width="380" />
+<img src="public/brand/blipfist-wordmark.png" alt="BLIPFIST" width="380" />
 
 <br />
 
@@ -21,7 +21,7 @@ An open-source, self-hostable game tracking journal, S–F tier list platform, a
 
 ## Attribution
 
-**Blipfast** is an open-source implementation inspired by **[BlipList](https://bliplist.com/)**. Full credit goes to the BlipList team for pioneering the S–F tier-first game ranking format, five-pillar radar ratings, series tier boards, and retro-arcade community aesthetic.
+**Blipfist** is an open-source implementation inspired by **[BlipList](https://bliplist.com/)**. Full credit goes to the BlipList team for pioneering the S–F tier-first game ranking format, five-pillar radar ratings, series tier boards, and retro-arcade community aesthetic.
 
 ---
 
@@ -32,24 +32,24 @@ An open-source, self-hostable game tracking journal, S–F tier list platform, a
     <td width="50%">
       <strong>Home — Daily Debate, Hero & Spotlight</strong>
       <br /><br />
-      <img src="docs/screenshots/home.png" alt="Blipfast Home Page" />
+      <img src="docs/screenshots/home.png" alt="Blipfist Home Page" />
     </td>
     <td width="50%">
       <strong>Game Detail — Verdict, Status Strip & Metadata</strong>
       <br /><br />
-      <img src="docs/screenshots/game-detail.png" alt="Blipfast Game Detail Page" />
+      <img src="docs/screenshots/game-detail.png" alt="Blipfist Game Detail Page" />
     </td>
   </tr>
   <tr>
     <td width="50%">
       <strong>Community 5-Axis Radar & S–F Distribution</strong>
       <br /><br />
-      <img src="docs/screenshots/community-radar.png" alt="Blipfast Community 5-Axis Radar" />
+      <img src="docs/screenshots/community-radar.png" alt="Blipfist Community 5-Axis Radar" />
     </td>
     <td width="50%">
       <strong>Series Tier Lists — Stacked S–F Boards</strong>
       <br /><br />
-      <img src="docs/screenshots/tier-lists.png" alt="Blipfast Series Tier Lists" />
+      <img src="docs/screenshots/tier-lists.png" alt="Blipfist Series Tier Lists" />
     </td>
   </tr>
 </table>
@@ -57,7 +57,7 @@ An open-source, self-hostable game tracking journal, S–F tier list platform, a
 <details>
 <summary>More screenshots — Full Games Catalog</summary>
 <br />
-<img src="docs/screenshots/games.png" alt="Blipfast Games Catalog" />
+<img src="docs/screenshots/games.png" alt="Blipfist Games Catalog" />
 </details>
 
 ---
